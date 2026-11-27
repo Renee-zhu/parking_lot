@@ -14,7 +14,7 @@ def parking_lot_ocr(uploaded_img, ntd_per_sec: int=2): #函式定義與參數
     results = reader.readtext(uploaded_img, detail=0) #OCR 影像辨識
     entry_time = datetime.now(timezone.utc) + timedelta(hours=8) #取得進場時間
     entry_time_str = entry_time.strftime("%Y-%m-%d %H:%M:%S")
-    car_plate = results[1] 
+    car_plate = results[0] 
     #判斷車輛是否進場
     if car_plate not in parked_vehicles.keys(): 
         parked_vehicles[car_plate] = entry_time
